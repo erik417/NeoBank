@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBank - Modern Digital Banking</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Auth Pages -->
+    <div id="auth-pages" class="pages-container">
+        <!-- Login Page -->
+        <div id="login-page" class="page active">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="logo">
+                            <span class="logo-icon">₦</span>
+                            <span class="logo-text">NeoBank</span>
+                        </div>
+                        <p class="auth-subtitle">Next-gen digital banking</p>
+                    </div>
+                    <form id="login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-group remember">
+                            <label><input type="checkbox" id="remember-me"> Remember me</label>
+                        </div>
+                        <button type="submit" class="btn-primary">Sign In</button>
+                    </form>
+                    <div class="auth-divider">or</div>
+                    <div class="auth-links">
+                        <button type="button" class="link-btn" onclick="appState.goToPage('signup')">Create Account</button>
+                        <button type="button" class="link-btn" onclick="appState.goToPage('forgot-password')">Forgot Password?</button>
+                    </div>
+                    <p class="demo-hint">Demo: test@example.com / password123</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signup-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <button class="btn-back" onclick="appState.goToPage('login')">← Back</button>
+                    <div class="auth-header">
+                        <h2>Create Account</h2>
+                        <p class="auth-subtitle">Join NeoBank today</p>
+                    </div>
+                    <form id="signup-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="signup-username">Username</label>
+                            <input type="text" id="signup-username" placeholder="your_username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email</label>
+                            <input type="email" id="signup-email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-confirm">Confirm Password</label>
+                            <input type="password" id="signup-confirm" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Create Account</button>
+                    </form>
+                    <div class="form-group remember" style="margin-top:10px;">
+                        <label><input type="checkbox" id="remember-me-signup"> Remember me</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forgot Password Page -->
+        <div id="forgot-password-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <button class="btn-back" onclick="appState.goToPage('login')">← Back</button>
+                    <div class="auth-header">
+                        <h2>Reset Password</h2>
+                        <p class="auth-subtitle">We'll help you regain access</p>
+                    </div>
+                    <form id="forgot-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="forgot-email">Email Address</label>
+                            <input type="email" id="forgot-email" placeholder="your@email.com" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Send Reset Link</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Verification Page -->
+        <div id="email-verify-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Verify Email</h2>
+                        <p class="auth-subtitle">Enter the code we sent to your email</p>
+                    </div>
+                    <form id="email-verify-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="verify-code">Verification Code</label>
+                            <input type="text" id="verify-code" placeholder="000000" maxlength="6" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Verify</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2FA Page -->
+        <div id="2fa-page" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Two-Factor Authentication</h2>
+                        <p class="auth-subtitle">Enter your 6-digit code</p>
+                    </div>
+                    <form id="2fa-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="2fa-code">Authentication Code</label>
+                            <input type="text" id="2fa-code" placeholder="000000" maxlength="6" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Verify</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Pages -->
+    <div id="app-pages" class="pages-container" style="display:none;">
+        <!-- Header Navigation -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">₦</span>
+                    <span class="logo-text">NeoBank</span>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-item" data-page="dashboard" onclick="app.switchPage('dashboard')">
+                        <span>📊</span> Dashboard
+                    </button>
+                    <button class="nav-item" data-page="transfers" onclick="app.switchPage('transfers')">
+                        <span>💸</span> Transfers
+                    </button>
+                    <button class="nav-item" data-page="crypto" onclick="app.switchPage('crypto')">
+                        <span>🪙</span> Crypto
+                    </button>
+                    <button class="nav-item" data-page="analytics" onclick="app.switchPage('analytics')">
+                        <span>📈</span> Analytics
+                    </button>
+                    <button class="nav-item" data-page="settings" onclick="app.switchPage('settings')">
+                        <span>⚙️</span> Settings
+                    </button>
+                </nav>
+                <div class="header-actions">
+                    <button class="theme-toggle" onclick="app.toggleTheme()" title="Toggle dark mode">
+                        <span id="theme-icon">🌙</span>
+                    </button>
+                    <button class="admin-btn" onclick="appState.goToPage('admin-login')">Admin</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="app-container">
+                <!-- Welcome Section -->
+                <section class="dashboard-hero">
+                    <div class="welcome-card glass-card">
+                        <div class="welcome-text">
+                            <h1>Welcome, <span id="user-name">User</span> 👋</h1>
+                            <p>Your financial dashboard</p>
+                        </div>
+                        <button class="btn-icon" onclick="app.switchPage('settings')">⚙️</button>
+                    </div>
+                </section>
+
+                <!-- Balance Section -->
+                <section class="balance-section">
+                    <div class="balance-card glass-card">
+                        <div class="balance-header">
+                            <h2>Total Balance</h2>
+                            <button class="toggle-balance" onclick="app.toggleBalanceVisibility()">
+                                <span id="balance-eye">👁️</span>
+                            </button>
+                        </div>
+                        <div class="balance-amount">
+                            <h1 id="total-balance">$0.00</h1>
+                            <p class="balance-currency">USD</p>
+                        </div>
+                        <div class="balance-footer">
+                            <button class="btn-secondary" onclick="app.switchPage('transfers')">Send Money</button>
+                            <button class="btn-secondary" onclick="app.switchPage('crypto')">Buy Crypto</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Virtual Card Section -->
+                <section class="card-section">
+                    <h3>Virtual Card</h3>
+                    <div class="card-carousel">
+                        <div class="bank-card glass-card" id="primary-card">
+                            <div class="card-chip">💳</div>
+                            <div class="card-content">
+                                <div class="card-number" id="card-number">•••• •••• •••• 4829</div>
+                                <div class="card-footer">
+                                    <div>
+                                        <p class="card-label">CARD HOLDER</p>
+                                        <p class="card-value" id="card-holder">John Doe</p>
+                                    </div>
+                                    <div>
+                                        <p class="card-label">EXPIRY</p>
+                                        <p class="card-value" id="card-expiry">12/26</p>
+                                    </div>
+                                    <div>
+                                        <p class="card-label">CVV</p>
+                                        <p class="card-value" id="card-cvv">•••</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-brand">Visa</div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn-outline" onclick="app.toggleCardDetails()">Show Details</button>
+                        <button class="btn-outline" onclick="app.freezeCard()">
+                            <span id="freeze-text">Freeze Card</span>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Multi-Currency Accounts -->
+                <section class="accounts-section">
+                    <h3>My Accounts</h3>
+                    <div class="accounts-grid">
+                        <div class="account-card glass-card" data-currency="USD">
+                            <div class="account-header">
+                                <h4>USD Account</h4>
+                                <span class="currency-flag">🇺🇸</span>
+                            </div>
+                            <div class="account-balance">$<span class="usd-balance">5000.00</span></div>
+                            <div class="account-type">Primary Account</div>
+                        </div>
+                        <div class="account-card glass-card" data-currency="EUR">
+                            <div class="account-header">
+                                <h4>EUR Account</h4>
+                                <span class="currency-flag">🇪🇺</span>
+                            </div>
+                            <div class="account-balance">€<span class="eur-balance">3200.00</span></div>
+                            <div class="account-type">European Account</div>
+                        </div>
+                        <div class="account-card glass-card" data-currency="BTC">
+                            <div class="account-header">
+                                <h4>BTC Wallet</h4>
+                                <span class="currency-flag">₿</span>
+                            </div>
+                            <div class="account-balance"><span class="btc-balance">0.125</span> BTC</div>
+                            <div class="account-type">Crypto Account</div>
+                        </div>
+                        <div class="account-card glass-card" data-currency="ETH">
+                            <div class="account-header">
+                                <h4>ETH Wallet</h4>
+                                <span class="currency-flag">Ξ</span>
+                            </div>
+                            <div class="account-balance"><span class="eth-balance">2.5</span> ETH</div>
+                            <div class="account-type">Crypto Account</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recent Transactions -->
+                <section class="transactions-section">
+                    <div class="section-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="link-btn" onclick="app.switchPage('analytics')">View All</button>
+                    </div>
+                    <div id="recent-transactions" class="transactions-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Transfers Page -->
+        <div id="transfers-page" class="page">
+            <div class="app-container">
+                <h1 class="page-title">Send Money</h1>
+
+                <!-- Quick Stats -->
+                <section class="quick-stats">
+                    <div class="stat-card glass-card">
+                        <div class="stat-label">Available Balance</div>
+                        <div class="stat-value">$<span id="transfer-balance">5000.00</span></div>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <div class="stat-label">Monthly Sent</div>
+                        <div class="stat-value">$<span id="monthly-sent">1200.00</span></div>
+                    </div>
+                </section>
+
+                <!-- Transfer Options -->
+                <section class="transfer-tabs">
+                    <button class="tab-btn active" onclick="app.switchTransferType('user')">To User</button>
+                    <button class="tab-btn" onclick="app.switchTransferType('international')">International</button>
+                    <button class="tab-btn" onclick="app.switchTransferType('card')">To Card</button>
+                </section>
+
+                <!-- Transfer to User Form -->
+                <div id="transfer-user" class="transfer-form active">
+                    <div class="glass-card form-card">
+                        <h3>Transfer to Another User</h3>
+                        <form id="user-transfer-form">
+                            <div class="form-group">
+                                <label>Recipient</label>
+                                <input type="text" id="recipient-search" placeholder="Username or email" required>
+                                <div id="recipient-suggestions" class="suggestions-list"></div>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <div class="input-group">
+                                    <span class="currency">$</span>
+                                    <input type="number" id="transfer-amount" placeholder="0.00" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description (optional)</label>
+                                <input type="text" id="transfer-note" placeholder="What's this for?">
+                            </div>
+                            <div class="fee-display glass-card">
+                                <div class="fee-row">
+                                    <span>Transfer Amount</span>
+                                    <span id="display-amount">$0.00</span>
+                                </div>
+                                <div class="fee-row">
+                                    <span>Fee (0.5%)</span>
+                                    <span id="display-fee">$0.00</span>
+                                </div>
+                                <div class="fee-row total">
+                                    <span>Total Debit</span>
+                                    <span id="display-total">$0.00</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Continue</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- International Transfer Form -->
+                <div id="transfer-international" class="transfer-form">
+                    <div class="glass-card form-card">
+                        <h3>International Transfer</h3>
+                        <form id="international-transfer-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Country</label>
+                                    <select id="recipient-country" required>
+                                        <option value="">Select country</option>
+                                        <option value="US">United States</option>
+                                        <option value="UK">United Kingdom</option>
+                                        <option value="DE">Germany</option>
+                                        <option value="FR">France</option>
+                                        <option value="JP">Japan</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Currency</label>
+                                    <select id="recipient-currency" required>
+                                        <option value="USD">USD</option>
+                                        <option value="GBP">GBP</option>
+                                        <option value="EUR">EUR</option>
+                                        <option value="JPY">JPY</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Recipient Name</label>
+                                <input type="text" id="recipient-intl-name" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label>IBAN or Account Number</label>
+                                <input type="text" id="recipient-iban" placeholder="IBAN" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <div class="input-group">
+                                    <span class="currency">$</span>
+                                    <input type="number" id="intl-amount" placeholder="0.00" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="fee-display glass-card">
+                                <div class="fee-row">
+                                    <span>Amount</span>
+                                    <span id="intl-display-amount">$0.00</span>
+                                </div>
+                                <div class="fee-row">
+                                    <span>International Fee (2%)</span>
+                                    <span id="intl-display-fee">$0.00</span>
+                                </div>
+                                <div class="fee-row total">
+                                    <span>Total</span>
+                                    <span id="intl-display-total">$0.00</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Continue</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Card Transfer Form -->
+                <div id="transfer-card" class="transfer-form">
+                    <div class="glass-card form-card">
+                        <h3>Transfer to Card</h3>
+                        <form id="card-transfer-form">
+                            <div class="form-group">
+                                <label>Card Number</label>
+                                <input type="text" id="recipient-card" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Expiry Date</label>
+                                    <input type="text" id="card-expiry-input" placeholder="MM/YY" maxlength="5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" id="card-cvv-input" placeholder="123" maxlength="4" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount</label>
+                                <div class="input-group">
+                                    <span class="currency">$</span>
+                                    <input type="number" id="card-amount" placeholder="0.00" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="fee-display glass-card">
+                                <div class="fee-row">
+                                    <span>Amount</span>
+                                    <span id="card-display-amount">$0.00</span>
+                                </div>
+                                <div class="fee-row">
+                                    <span>Card Fee (1%)</span>
+                                    <span id="card-display-fee">$0.00</span>
+                                </div>
+                                <div class="fee-row total">
+                                    <span>Total</span>
+                                    <span id="card-display-total">$0.00</span>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-primary">Continue</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Recent Recipients -->
+                <section class="recipients-section">
+                    <h3>Recent Recipients</h3>
+                    <div id="recent-recipients" class="recipients-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Crypto Page -->
+        <div id="crypto-page" class="page">
+            <div class="app-container">
+                <h1 class="page-title">Crypto Wallet</h1>
+
+                <!-- Crypto Summary -->
+                <section class="crypto-summary">
+                    <div class="summary-card glass-card">
+                        <h3>Portfolio Value</h3>
+                        <div class="summary-amount">$<span id="crypto-total-value">15420.50</span></div>
+                        <div class="summary-change positive">↑ 12.5% this week</div>
+                    </div>
+                </section>
+
+                <!-- Crypto Tabs -->
+                <section class="crypto-tabs">
+                    <button class="tab-btn active" onclick="app.switchCryptoTab('holdings')">Holdings</button>
+                    <button class="tab-btn" onclick="app.switchCryptoTab('trading')">Trade</button>
+                    <button class="tab-btn" onclick="app.switchCryptoTab('charts')">Charts</button>
+                </section>
+
+                <!-- Holdings Tab -->
+                <div id="holdings-tab" class="crypto-tab active">
+                    <div id="crypto-holdings" class="holdings-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Trading Tab -->
+                <div id="trading-tab" class="crypto-tab">
+                    <div class="crypto-tabs-sub">
+                        <button class="sub-tab-btn active" onclick="app.switchTradingMode('buy')">Buy</button>
+                        <button class="sub-tab-btn" onclick="app.switchTradingMode('sell')">Sell</button>
+                    </div>
+
+                    <div id="buy-mode" class="trading-mode active">
+                        <div class="glass-card form-card">
+                            <h3>Buy Cryptocurrency</h3>
+                            <form id="buy-crypto-form">
+                                <div class="form-group">
+                                    <label>Select Cryptocurrency</label>
+                                    <select id="buy-crypto-select" required>
+                                        <option value="">Choose...</option>
+                                        <option value="BTC">Bitcoin (BTC)</option>
+                                        <option value="ETH">Ethereum (ETH)</option>
+                                        <option value="USDT">Tether (USDT)</option>
+                                        <option value="ADA">Cardano (ADA)</option>
+                                        <option value="SOL">Solana (SOL)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount (USD)</label>
+                                    <div class="input-group">
+                                        <span class="currency">$</span>
+                                        <input type="number" id="buy-amount" placeholder="0.00" step="0.01" required>
+                                    </div>
+                                </div>
+                                <div class="crypto-preview glass-card">
+                                    <div class="preview-row">
+                                        <span>Current Price</span>
+                                        <span id="buy-price-display">$0.00</span>
+                                    </div>
+                                    <div class="preview-row">
+                                        <span>You'll Get</span>
+                                        <span id="buy-amount-display">0.00</span>
+                                    </div>
+                                    <div class="preview-row">
+                                        <span>Fee (1%)</span>
+                                        <span id="buy-fee-display">$0.00</span>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary">Buy Now</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div id="sell-mode" class="trading-mode">
+                        <div class="glass-card form-card">
+                            <h3>Sell Cryptocurrency</h3>
+                            <form id="sell-crypto-form">
+                                <div class="form-group">
+                                    <label>Select Cryptocurrency</label>
+                                    <select id="sell-crypto-select" required>
+                                        <option value="">Choose...</option>
+                                        <option value="BTC">Bitcoin (BTC)</option>
+                                        <option value="ETH">Ethereum (ETH)</option>
+                                        <option value="USDT">Tether (USDT)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Amount</label>
+                                    <input type="number" id="sell-amount" placeholder="0.00" step="0.00000001" required>
+                                </div>
+                                <div class="crypto-preview glass-card">
+                                    <div class="preview-row">
+                                        <span>Current Price</span>
+                                        <span id="sell-price-display">$0.00</span>
+                                    </div>
+                                    <div class="preview-row">
+                                        <span>You'll Receive</span>
+                                        <span id="sell-amount-display">$0.00</span>
+                                    </div>
+                                    <div class="preview-row">
+                                        <span>Fee (0.5%)</span>
+                                        <span id="sell-fee-display">$0.00</span>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary">Sell Now</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Tab -->
+                <div id="charts-tab" class="crypto-tab">
+                    <div class="charts-container">
+                        <div class="chart-card glass-card">
+                            <h4>Bitcoin (BTC)</h4>
+                            <div class="chart-placeholder">
+                                <canvas id="btc-chart"></canvas>
+                            </div>
+                            <div class="chart-stats">
+                                <span>24h: <strong class="positive">+3.2%</strong></span>
+                                <span>7d: <strong class="positive">+8.5%</strong></span>
+                                <span>1m: <strong class="positive">+15.3%</strong></span>
+                            </div>
+                        </div>
+                        <div class="chart-card glass-card">
+                            <h4>Ethereum (ETH)</h4>
+                            <div class="chart-placeholder">
+                                <canvas id="eth-chart"></canvas>
+                            </div>
+                            <div class="chart-stats">
+                                <span>24h: <strong class="positive">+2.1%</strong></span>
+                                <span>7d: <strong class="positive">+6.8%</strong></span>
+                                <span>1m: <strong class="positive">+12.4%</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analytics-page" class="page">
+            <div class="app-container">
+                <h1 class="page-title">Analytics & Insights</h1>
+
+                <!-- Period Selector -->
+                <section class="period-selector">
+                    <button class="period-btn active" onclick="app.switchAnalyticsPeriod('month')">This Month</button>
+                    <button class="period-btn" onclick="app.switchAnalyticsPeriod('quarter')">This Quarter</button>
+                    <button class="period-btn" onclick="app.switchAnalyticsPeriod('year')">This Year</button>
+                </section>
+
+                <!-- Summary Cards -->
+                <section class="analytics-summary">
+                    <div class="summary-card glass-card">
+                        <div class="summary-label">Total Spent</div>
+                        <div class="summary-value">$<span id="total-spent">2450.00</span></div>
+                        <div class="summary-subtext">vs last month</div>
+                    </div>
+                    <div class="summary-card glass-card">
+                        <div class="summary-label">Total Received</div>
+                        <div class="summary-value">$<span id="total-received">1800.00</span></div>
+                        <div class="summary-subtext">Income & transfers</div>
+                    </div>
+                    <div class="summary-card glass-card">
+                        <div class="summary-label">Avg. Transaction</div>
+                        <div class="summary-value">$<span id="avg-transaction">156.50</span></div>
+                        <div class="summary-subtext">Average spend</div>
+                    </div>
+                </section>
+
+                <!-- Charts -->
+                <section class="charts-section">
+                    <div class="chart-large glass-card">
+                        <h3>Spending Trend</h3>
+                        <canvas id="spending-chart"></canvas>
+                    </div>
+
+                    <div class="chart-large glass-card">
+                        <h3>Expense Categories</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="category-chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Category Breakdown -->
+                <section class="categories-section">
+                    <h3>Spending by Category</h3>
+                    <div id="category-breakdown" class="category-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Transactions Table -->
+                <section class="transactions-table-section">
+                    <h3>All Transactions</h3>
+                    <div class="transactions-table-wrapper">
+                        <table class="transactions-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Description</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactions-tbody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Settings Page -->
+        <div id="settings-page" class="page">
+            <div class="app-container">
+                <h1 class="page-title">Settings</h1>
+
+                <div class="settings-grid">
+                    <!-- Profile Settings -->
+                    <section class="settings-section glass-card">
+                        <div class="section-header">
+                            <h3>👤 Profile</h3>
+                        </div>
+                        <form id="profile-form">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="setting-fullname" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="setting-email" placeholder="john@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="setting-phone" placeholder="+1 (555) 000-0000">
+                            </div>
+                            <button type="submit" class="btn-secondary">Save Changes</button>
+                        </form>
+                    </section>
+
+                    <!-- Security Settings -->
+                    <section class="settings-section glass-card">
+                        <div class="section-header">
+                            <h3>🔒 Security</h3>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Change Password</p>
+                                <p class="setting-description">Update your password regularly</p>
+                            </div>
+                            <button class="btn-secondary" onclick="app.showChangePassword()">Change</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Two-Factor Authentication</p>
+                                <p class="setting-description" id="2fa-status">Disabled</p>
+                            </div>
+                            <button class="btn-secondary" id="2fa-toggle" onclick="app.toggle2FA()">Enable</button>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Login Alerts</p>
+                                <p class="setting-description">Get notified on new logins</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="login-alerts" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- Notification Settings -->
+                    <section class="settings-section glass-card">
+                        <div class="section-header">
+                            <h3>🔔 Notifications</h3>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Transactions</p>
+                                <p class="setting-description">Notify on every transaction</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notify-transactions" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Crypto Alerts</p>
+                                <p class="setting-description">Price alerts for cryptocurrencies</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notify-crypto" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Marketing</p>
+                                <p class="setting-description">Product updates and promotions</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notify-marketing">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </section>
+
+                    <!-- App Settings -->
+                    <section class="settings-section glass-card">
+                        <div class="section-header">
+                            <h3>⚙️ App</h3>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Language</p>
+                                <p class="setting-description">English (US)</p>
+                            </div>
+                            <select id="setting-language">
+                                <option>English (US)</option>
+                                <option>English (UK)</option>
+                                <option>Spanish</option>
+                                <option>French</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Currency</p>
+                                <p class="setting-description">Display currency</p>
+                            </div>
+                            <select id="setting-currency">
+                                <option>USD ($)</option>
+                                <option>EUR (€)</option>
+                                <option>GBP (£)</option>
+                                <option>JPY (¥)</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <p class="setting-label">Data Usage</p>
+                                <p class="setting-description">Clear cache and data</p>
+                            </div>
+                            <button class="btn-secondary" onclick="app.clearData()">Clear</button>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Danger Zone -->
+                <section class="settings-section glass-card danger-zone">
+                    <div class="section-header">
+                        <h3>⚠️ Danger Zone</h3>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <p class="setting-label">Logout</p>
+                            <p class="setting-description">Sign out of your account</p>
+                        </div>
+                        <button class="btn-secondary" onclick="app.logout()">Logout</button>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <p class="setting-label">Delete Account</p>
+                            <p class="setting-description">Permanently delete your account</p>
+                        </div>
+                        <button class="btn-danger" onclick="app.deleteAccount()">Delete</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="admin-pages" class="pages-container" style="display:none;">
+        <!-- Admin Login -->
+        <div id="admin-login-page" class="page active">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <button class="btn-back" onclick="appState.goToPage('login')">← Back</button>
+                    <div class="auth-header">
+                        <h2>Admin Panel</h2>
+                        <p class="auth-subtitle">Restricted Access</p>
+                    </div>
+                    <form id="admin-login-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="admin-password">Admin Password</label>
+                            <input type="password" id="admin-password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Enter</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard-page" class="page">
+            <div class="admin-layout">
+                <aside class="admin-sidebar">
+                    <div class="admin-logo">Admin Panel</div>
+                    <nav class="admin-nav">
+                        <button class="admin-nav-item active" onclick="admin.switchTab('overview')">📊 Overview</button>
+                        <button class="admin-nav-item" onclick="admin.switchTab('users')">👥 Users</button>
+                        <button class="admin-nav-item" onclick="admin.switchTab('transactions')">💳 Transactions</button>
+                        <button class="admin-nav-item" onclick="admin.switchTab('security')">🔒 Security</button>
+                        <button class="admin-nav-item" onclick="admin.switchTab('demo')">🎬 Demo Data</button>
+                        <button class="admin-nav-item danger" onclick="appState.goToPage('login')">🚪 Logout</button>
+                    </nav>
+                </aside>
+                <main class="admin-content">
+                    <!-- Overview Tab -->
+                    <div id="overview-tab" class="admin-tab active">
+                        <h1>Platform Overview</h1>
+                        <div class="admin-stats-grid">
+                            <div class="admin-stat glass-card">
+                                <div class="stat-title">Total Users</div>
+                                <div class="stat-number" id="admin-total-users">5</div>
+                            </div>
+                            <div class="admin-stat glass-card">
+                                <div class="stat-title">Total Transactions</div>
+                                <div class="stat-number" id="admin-total-transactions">24</div>
+                            </div>
+                            <div class="admin-stat glass-card">
+                                <div class="stat-title">Platform Balance</div>
+                                <div class="stat-number">$<span id="admin-platform-balance">45650.00</span></div>
+                            </div>
+                            <div class="admin-stat glass-card">
+                                <div class="stat-title">Monthly Fees</div>
+                                <div class="stat-number">$<span id="admin-fees-collected">1240.50</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div id="users-tab" class="admin-tab">
+                        <h1>User Management</h1>
+                        <div class="admin-search">
+                            <input type="text" id="admin-user-search" placeholder="Search users...">
+                            <button onclick="admin.refreshUsers()">Refresh</button>
+                        </div>
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Balance</th>
+                                        <th>KYC Status</th>
+                                        <th>2FA</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-users-list">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Transactions Tab -->
+                    <div id="transactions-tab" class="admin-tab">
+                        <h1>Transaction Management</h1>
+                        <div class="admin-search">
+                            <select id="admin-tx-filter">
+                                <option value="">All Transactions</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                                <option value="failed">Failed</option>
+                            </select>
+                            <button onclick="admin.refreshTransactions()">Refresh</button>
+                        </div>
+                        <div class="admin-table-wrapper">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>From</th>
+                                        <th>To</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-transactions-list">
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div id="security-tab" class="admin-tab">
+                        <h1>Security & Monitoring</h1>
+                        <div class="security-grid">
+                            <div class="security-card glass-card">
+                                <h3>Failed Login Attempts</h3>
+                                <div class="security-number">3 in last 24h</div>
+                                <div class="security-actions">
+                                    <button class="btn-secondary">Review Logs</button>
+                                </div>
+                            </div>
+                            <div class="security-card glass-card">
+                                <h3>Suspicious Activities</h3>
+                                <div class="security-number">0 detected</div>
+                                <div class="security-actions">
+                                    <button class="btn-secondary">View Details</button>
+                                </div>
+                            </div>
+                            <div class="security-card glass-card">
+                                <h3>System Health</h3>
+                                <div class="security-number">100% Operational</div>
+                                <div class="security-actions">
+                                    <button class="btn-secondary">View Status</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Demo Data Tab -->
+                    <div id="demo-tab" class="admin-tab">
+                        <h1>Demo Data Management</h1>
+                        <div class="demo-actions glass-card">
+                            <h3>Quick Actions</h3>
+                            <button class="btn-secondary" onclick="admin.addDemoUser()">Add Demo User</button>
+                            <button class="btn-secondary" onclick="admin.addDemoTransactions()">Add Demo Transactions</button>
+                            <button class="btn-secondary" onclick="admin.resetAllData()">Reset All Data</button>
+                        </div>
+                        <div class="manual-add glass-card">
+                            <h3>Add Money to User</h3>
+                            <form id="admin-add-money-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Username</label>
+                                        <input type="text" id="admin-money-user" placeholder="username" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Amount</label>
+                                        <input type="number" id="admin-money-amount" placeholder="0.00" step="0.01" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary">Add Money</button>
+                            </form>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Confirmation Modal -->
+    <div id="confirmation-modal" class="modal" style="display:none;">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2 id="modal-title">Confirm Transaction</h2>
+                <button class="modal-close" onclick="app.closeModal()">✕</button>
+            </div>
+            <div id="modal-body" class="modal-body">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="app.closeModal()">Cancel</button>
+                <button class="btn-primary" id="modal-confirm-btn" onclick="app.confirmTransaction()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alert-modal" class="modal" style="display:none;">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2 id="alert-title">Alert</h2>
+                <button class="modal-close" onclick="app.closeAlert()">✕</button>
+            </div>
+            <div id="alert-message" class="modal-body">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="app.closeAlert()">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="change-password-modal" class="modal" style="display:none;">
+        <div class="modal-content glass-card">
+            <div class="modal-header">
+                <h2>Change Password</h2>
+                <button class="modal-close" onclick="app.closeModal()">✕</button>
+            </div>
+            <form id="change-password-form" class="modal-body">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" id="confirm-new-password" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="app.closeModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/db.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

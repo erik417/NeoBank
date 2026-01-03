@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeoBank Launcher</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            border-radius: 24px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo-section {
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 60px;
+            margin-bottom: 16px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .info-box {
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .info-box h3 {
+            color: #06b6d4;
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-box p {
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 40px 0;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            color: white;
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(99, 102, 241, 0.1);
+            color: #06b6d4;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .credentials {
+            background: rgba(139, 92, 246, 0.1);
+            border-left: 4px solid #a855f7;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .credentials h4 {
+            color: #a855f7;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .credentials-item {
+            font-size: 13px;
+            color: #cbd5e1;
+            margin: 6px 0;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 40px 0;
+        }
+
+        .feature-item {
+            background: rgba(6, 182, 212, 0.05);
+            border: 1px solid rgba(6, 182, 212, 0.1);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .feature-item strong {
+            color: #06b6d4;
+            display: block;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(148, 163, 184, 0.1);
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .warning {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 10px;
+            padding: 12px;
+            margin: 20px 0;
+            font-size: 13px;
+            color: #fca5a5;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo-section">
+            <div class="logo">🏦</div>
+            <h1>NeoBank</h1>
+            <p class="subtitle">Modern Digital Banking Application</p>
+        </div>
+
+        <p style="color: #cbd5e1; margin-bottom: 30px;">
+            A full-featured fintech demo with glassmorphism design, multiple accounts, crypto trading, and admin panel.
+        </p>
+
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="openApp()">
+                ▶️ Launch NeoBank
+            </button>
+            <button class="btn btn-secondary" onclick="scrollToInfo()">
+                📖 Learn More
+            </button>
+        </div>
+
+        <div class="warning">
+            ⚠️ Demo application for educational purposes only. Not for production use.
+        </div>
+
+        <div id="info-section" style="margin-top: 40px;">
+            <h2 style="font-size: 24px; margin-bottom: 24px; color: #06b6d4;">Quick Start</h2>
+
+            <div class="info-box">
+                <h3>🔐 Demo Credentials</h3>
+                <div class="credentials">
+                    <h4>Regular User</h4>
+                    <div class="credentials-item"><strong>Email:</strong> test@example.com</div>
+                    <div class="credentials-item"><strong>Password:</strong> password123</div>
+                </div>
+                <div class="credentials" style="border-left-color: #f59e0b; margin-top: 12px;">
+                    <h4 style="color: #f59e0b;">Admin Panel</h4>
+                    <div class="credentials-item"><strong>Password:</strong> (hidden)</div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>✨ Key Features</h3>
+                <div class="features">
+                    <div class="feature-item">
+                        <strong>💳 Banking</strong>
+                        Multiple accounts
+                    </div>
+                    <div class="feature-item">
+                        <strong>💸 Transfers</strong>
+                        Send money fast
+                    </div>
+                    <div class="feature-item">
+                        <strong>🪙 Crypto</strong>
+                        Buy & sell crypto
+                    </div>
+                    <div class="feature-item">
+                        <strong>📊 Analytics</strong>
+                        Spending insights
+                    </div>
+                    <div class="feature-item">
+                        <strong>🎨 Design</strong>
+                        Glassmorphism UI
+                    </div>
+                    <div class="feature-item">
+                        <strong>🌙 Themes</strong>
+                        Dark/Light mode
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <h3>🚀 What to Try</h3>
+                <p>
+                    1. Login with the demo credentials above<br>
+                    2. Explore the dashboard and view your accounts<br>
+                    3. Send money to other users<br>
+                    4. Buy and sell cryptocurrency<br>
+                    5. Check analytics and spending trends<br>
+                    6. Toggle between light and dark mode<br>
+                    7. Visit the admin panel to manage users and transactions<br>
+                    8. Create a new account and explore settings
+                </p>
+            </div>
+
+            <div class="info-box">
+                <h3>📁 Project Structure</h3>
+                <p style="font-family: monospace; font-size: 12px;">
+                    NeoBank/<br>
+                    ├── index.html (main application)<br>
+                    ├── css/ (styling & animations)<br>
+                    ├── js/ (app logic)<br>
+                    └── README.md (documentation)
+                </p>
+            </div>
+
+            <div class="info-box">
+                <h3>💡 Technical Highlights</h3>
+                <p>
+                    ✅ Pure HTML, CSS, JavaScript (no frameworks)<br>
+                    ✅ Responsive design (mobile, tablet, desktop)<br>
+                    ✅ localStorage for persistent data<br>
+                    ✅ Real-time fee calculations<br>
+                    ✅ Interactive charts and graphs<br>
+                    ✅ Dark/Light theme switching<br>
+                    ✅ Smooth animations and transitions<br>
+                    ✅ Admin panel with full control
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🏦 NeoBank © 2026 | Modern Fintech Demo | Educational Purpose Only</p>
+        </div>
+    </div>
+
+    <script>
+        function openApp() {
+            window.location.href = 'index.html';
+        }
+
+        function scrollToInfo() {
+            document.getElementById('info-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Auto-update current year
+        document.querySelector('.footer p').innerHTML = 
+            `🏦 NeoBank © ${new Date().getFullYear()} | Modern Fintech Demo | Educational Purpose Only`;
+    </script>
+</body>
+</html>
